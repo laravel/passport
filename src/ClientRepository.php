@@ -313,6 +313,11 @@ class ClientRepository
             return null;
         }
 
+        if (Passport::authCode()->newQuery()->where('client_id', $key)->exists() ||
+            Passport::token()->newQuery()->where('client_id', $key)->exists()) {
+            return null;
+        }
+
         $columns = $client->getConnection()->getSchemaBuilder()->getColumnListing($client->getTable());
 
         return $client->forceFill([
