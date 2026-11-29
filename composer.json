@@ -31,6 +31,7 @@
         "php-http/discovery": "^1.20",
         "phpseclib/phpseclib": "^3.0|^4.0.1",
         "psr/http-factory-implementation": "*",
+        "ramsey/uuid": "^4.7",
         "symfony/console": "^7.1|^8.0",
         "symfony/psr-http-message-bridge": "^7.1|^8.0"
     },

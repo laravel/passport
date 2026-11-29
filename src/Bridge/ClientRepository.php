@@ -3,9 +3,12 @@
 namespace Laravel\Passport\Bridge;
 
 use Illuminate\Contracts\Hashing\Hasher;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Laravel\Passport\Client as ClientModel;
 use Laravel\Passport\ClientRepository as ClientModelRepository;
+use Laravel\Passport\Passport;
 use League\OAuth2\Server\Entities\ClientEntityInterface;
+use League\OAuth2\Server\Exception\OAuthServerException;
 use League\OAuth2\Server\Repositories\ClientRepositoryInterface;
 
 class ClientRepository implements ClientRepositoryInterface
@@ -26,7 +29,47 @@ class ClientRepository implements ClientRepositoryInterface
     {
         $record = $this->clients->findActive($clientIdentifier);
 
-        return $record ? $this->fromClientModel($record) : null;
+        return match (true) {
+            is_null($record) => null,
+            $record->exists => $this->fromClientModel($record),
+            default => new Client(
+                $clientIdentifier,
+                $record->name,
+                $record->redirect_uris,
+                false,
+                $record->provider,
+                array_values(array_intersect($record->grant_types, ['authorization_code']))
+            ),
+        };
+    }
+
+    /**
+     * Store the given client if it has not been stored yet.
+     *
+     * @throws \League\OAuth2\Server\Exception\OAuthServerException
+     */
+    public function persistClientEntity(ClientEntityInterface $client): ClientEntityInterface
+    {
+        if (! $this->clients->isStatelessIdentifier($client->getIdentifier())) {
+            return $client;
+        }
+
+        $record = $this->clients->findActive($client->getIdentifier())
+            ?? throw OAuthServerException::accessDenied('The client could not be resolved.');
+
+        if (! $record->exists) {
+            try {
+                $record->newQuery()->withSavepointIfNeeded(fn () => $record->save());
+            } catch (UniqueConstraintViolationException) {
+                $stored = Passport::client()->newQuery()->useWritePdo()->where('revoked', false)->find($record->getKey())
+                    ?? throw OAuthServerException::accessDenied('The client could not be resolved.');
+
+                $record->setRawAttributes($stored->getAttributes(), true);
+                $record->exists = true;
+            }
+        }
+
+        return $this->fromClientModel($record);
     }
 
     /**

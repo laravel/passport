@@ -80,6 +80,11 @@ class Passport
     public static ?DateInterval $clientCredentialsTokensExpireIn = null;
 
     /**
+     * The interval when unapproved stateless clients expire.
+     */
+    public static ?DateInterval $statelessClientsExpireIn = null;
+
+    /**
      * The name for API token cookies.
      */
     public static string $cookie = 'laravel_token';
@@ -339,6 +344,20 @@ class Passport
         }
 
         return static::$clientCredentialsTokensExpireIn = $date instanceof DateTimeInterface
+            ? Date::now()->diff($date)
+            : $date;
+    }
+
+    /**
+     * Get or set when unapproved stateless clients expire.
+     */
+    public static function statelessClientsExpireIn(DateTimeInterface|DateInterval|null $date = null): DateInterval
+    {
+        if (is_null($date)) {
+            return static::$statelessClientsExpireIn ??= new DateInterval('P30D');
+        }
+
+        return static::$statelessClientsExpireIn = $date instanceof DateTimeInterface
             ? Date::now()->diff($date)
             : $date;
     }

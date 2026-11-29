@@ -2,6 +2,8 @@
 
 namespace Laravel\Passport\Bridge;
 
+use Illuminate\Container\Container;
+use Laravel\Passport\ClientRepository as ClientModelRepository;
 use Laravel\Passport\Passport;
 use League\OAuth2\Server\Entities\AuthCodeEntityInterface;
 use League\OAuth2\Server\Repositories\AuthCodeRepositoryInterface;
@@ -21,6 +23,12 @@ class AuthCodeRepository implements AuthCodeRepositoryInterface
      */
     public function persistNewAuthCode(AuthCodeEntityInterface $authCodeEntity): void
     {
+        if (str_starts_with($authCodeEntity->getClient()->getIdentifier(), ClientModelRepository::STATELESS_PREFIX)) {
+            $authCodeEntity->setClient(
+                Container::getInstance()->make(ClientRepository::class)->persistClientEntity($authCodeEntity->getClient())
+            );
+        }
+
         Passport::authCode()->forceFill([
             'id' => $authCodeEntity->getIdentifier(),
             'user_id' => $authCodeEntity->getUserIdentifier(),
