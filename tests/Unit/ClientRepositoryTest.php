@@ -95,6 +95,29 @@ class ClientRepositoryTest extends TestCase
         $this->assertSame($client, $repository->find($id));
     }
 
+    public function test_custom_unique_id_client_ids_are_not_passed_to_the_resolver()
+    {
+        Passport::useClientModel(ClientRepositoryTestUlidClient::class);
+        Passport::resolveClientsUsing(fn () => throw new RuntimeException('Unexpected resolver call.'));
+
+        try {
+            $id = '01ARZ3NDEKTSV4RRFFQ69G5FAV';
+            $client = new Client;
+            $query = $this->createMock(Builder::class);
+            $query->expects($this->once())->method('find')->with($id)->willReturn($client);
+            ClientRepositoryTestClient::$query = fn () => $query;
+
+            $repository = new ClientRepository;
+
+            $this->assertFalse($repository->isResolvableIdentifier($id));
+            $this->assertTrue($repository->isResolvableIdentifier('550e8400-e29b-41d4-a716-446655440000'));
+            $this->assertTrue($repository->isResolvableIdentifier('https://client.example.com/oauth/metadata.json'));
+            $this->assertSame($client, $repository->find($id));
+        } finally {
+            Passport::resolveClientsUsing(null);
+        }
+    }
+
     public function test_lookup_failures_are_not_caught()
     {
         $exception = new QueryException('testing', 'select * from oauth_clients', [], new PDOException('Database unavailable.'));
