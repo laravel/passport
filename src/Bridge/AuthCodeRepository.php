@@ -3,6 +3,7 @@
 namespace Laravel\Passport\Bridge;
 
 use Illuminate\Container\Container;
+use Illuminate\Support\Arr;
 use Laravel\Passport\ClientRepository as ClientModelRepository;
 use Laravel\Passport\Passport;
 use League\OAuth2\Server\Entities\AuthCodeEntityInterface;
@@ -31,12 +32,17 @@ class AuthCodeRepository implements AuthCodeRepositoryInterface
         $identifier = $authCodeEntity->getClient()->getIdentifier();
 
         if ($clients->isStatelessIdentifier($identifier) || $clients->isResolvableIdentifier($identifier)) {
-            $client = Container::getInstance()->make(ClientRepository::class)->persistClientEntity($authCodeEntity->getClient());
-            $redirectUri = $authCodeEntity->getRedirectUri();
+            $redirectUri = $authCodeEntity->getRedirectUri()
+                ?? Arr::first(Arr::wrap($authCodeEntity->getClient()->getRedirectUri()));
 
-            if (! is_null($redirectUri) && ! (new RedirectUriValidator($client->getRedirectUri()))->validateRedirectUri($redirectUri)) {
-                throw OAuthServerException::accessDenied('The redirect URI is no longer registered for the client.');
-            }
+            $record = $clients->findActive($identifier)
+                ?? throw OAuthServerException::accessDenied('The client could not be resolved.');
+
+            $this->ensureRedirectUriIsRegistered($record->redirect_uris, $redirectUri);
+
+            $client = Container::getInstance()->make(ClientRepository::class)->persistClientEntity($authCodeEntity->getClient());
+
+            $this->ensureRedirectUriIsRegistered($client->getRedirectUri(), $redirectUri);
 
             $authCodeEntity->setClient($client);
         }
@@ -49,6 +55,20 @@ class AuthCodeRepository implements AuthCodeRepositoryInterface
             'revoked' => false,
             'expires_at' => $authCodeEntity->getExpiryDateTime(),
         ])->save();
+    }
+
+    /**
+     * Ensure the given redirect URI is registered for the client.
+     *
+     * @param  string[]|string  $redirectUris
+     *
+     * @throws \League\OAuth2\Server\Exception\OAuthServerException
+     */
+    protected function ensureRedirectUriIsRegistered(array|string $redirectUris, ?string $redirectUri): void
+    {
+        if (is_null($redirectUri) || ! (new RedirectUriValidator($redirectUris))->validateRedirectUri($redirectUri)) {
+            throw OAuthServerException::accessDenied('The redirect URI is no longer registered for the client.');
+        }
     }
 
     /**

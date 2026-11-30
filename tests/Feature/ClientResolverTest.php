@@ -303,6 +303,46 @@ class ClientResolverTest extends PassportTestCase
             ->assertJsonPath('error', 'access_denied');
 
         $this->assertSame(0, Passport::authCode()->newQuery()->count());
+        $this->assertSame(0, Passport::client()->newQuery()->count());
+    }
+
+    public function test_code_is_not_issued_to_an_unregistered_default_redirect_uri()
+    {
+        $this->resolveUnsavedClient(fresh: true);
+
+        $this->actingAs(UserFactory::new()->create(), 'web');
+
+        $authToken = $this->get('/oauth/authorize?'.http_build_query([
+            'client_id' => self::CLIENT_URL,
+            'response_type' => 'code',
+            'code_challenge' => Str::random(43),
+            'code_challenge_method' => 'S256',
+        ]))->assertOk()->json('authToken');
+
+        Once::flush();
+        $this->resolveUnsavedClient(['redirect_uris' => ['https://client.example.com/other']], fresh: true);
+
+        $this->post('/oauth/authorize', ['auth_token' => $authToken])
+            ->assertStatus(401)
+            ->assertJsonPath('error', 'access_denied');
+
+        $this->assertSame(0, Passport::authCode()->newQuery()->count());
+        $this->assertSame(0, Passport::client()->newQuery()->count());
+    }
+
+    public function test_unsaved_client_only_stores_known_columns()
+    {
+        Passport::resolveClientsUsing(fn (string $id, ?Client $stored): ?Client => $stored ?? Passport::client()->forceFill([
+            'logo_uri' => 'https://client.example.com/logo.png',
+            'redirect_uris' => ['https://client.example.com/callback'],
+        ]));
+
+        $this->authorize(self::CLIENT_URL, 'https://client.example.com/callback', UserFactory::new()->create());
+
+        $client = Passport::client()->newQuery()->sole();
+
+        $this->assertSame(self::CLIENT_URL, $client->name);
+        $this->assertArrayNotHasKey('logo_uri', $client->getAttributes());
     }
 
     public function test_resolver_is_not_cached_across_resolvers()

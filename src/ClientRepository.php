@@ -87,7 +87,7 @@ class ClientRepository
             return $stored;
         }
 
-        return once(fn () => $this->prepareResolved($client, $key));
+        return once(fn () => $this->prepareResolved($client, $id, $key));
     }
 
     /**
@@ -95,7 +95,7 @@ class ClientRepository
      *
      * @throws \LogicException
      */
-    protected function prepareResolved(Client $client, string $key): ?Client
+    protected function prepareResolved(Client $client, string $id, string $key): ?Client
     {
         $columns = $client->getConnection()->getSchemaBuilder()->getColumnListing($client->getTable());
 
@@ -108,13 +108,16 @@ class ClientRepository
             return null;
         }
 
-        return $client->forceFill([
+        $attributes = [
+            'name' => $client->name ?? $id,
             'secret' => null,
             'provider' => null,
             'revoked' => (bool) $client->revoked,
             ...$this->redirectAndGrantAttributes($columns, ['authorization_code', 'refresh_token'], $client->redirect_uris),
             $client->getKeyName() => $key,
-        ]);
+        ];
+
+        return $client->setRawAttributes(Arr::only($client->getAttributes(), $columns))->forceFill($attributes);
     }
 
     /**
