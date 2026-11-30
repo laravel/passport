@@ -62,10 +62,11 @@ class ClientRepository
      */
     public function isResolvableIdentifier(string|int $id): bool
     {
-        return Passport::$clientResolver &&
-            Passport::$clientUuids &&
-            ! $this->isStatelessIdentifier($id) &&
-            ! Str::isUuid((string) $id);
+        if (! Passport::$clientResolver || ! Passport::$clientUuids || $this->isStatelessIdentifier($id)) {
+            return false;
+        }
+
+        return ! (fn () => $this->isValidUniqueId($id))->call(Passport::client());
     }
 
     /**
