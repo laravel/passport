@@ -6,6 +6,8 @@ use Illuminate\Container\Container;
 use Laravel\Passport\ClientRepository as ClientModelRepository;
 use Laravel\Passport\Passport;
 use League\OAuth2\Server\Entities\AuthCodeEntityInterface;
+use League\OAuth2\Server\Exception\OAuthServerException;
+use League\OAuth2\Server\RedirectUriValidators\RedirectUriValidator;
 use League\OAuth2\Server\Repositories\AuthCodeRepositoryInterface;
 
 class AuthCodeRepository implements AuthCodeRepositoryInterface
@@ -20,13 +22,23 @@ class AuthCodeRepository implements AuthCodeRepositoryInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @throws \League\OAuth2\Server\Exception\OAuthServerException
      */
     public function persistNewAuthCode(AuthCodeEntityInterface $authCodeEntity): void
     {
-        if (str_starts_with($authCodeEntity->getClient()->getIdentifier(), ClientModelRepository::STATELESS_PREFIX)) {
-            $authCodeEntity->setClient(
-                Container::getInstance()->make(ClientRepository::class)->persistClientEntity($authCodeEntity->getClient())
-            );
+        $clients = Container::getInstance()->make(ClientModelRepository::class);
+        $identifier = $authCodeEntity->getClient()->getIdentifier();
+
+        if ($clients->isStatelessIdentifier($identifier) || $clients->isResolvableIdentifier($identifier)) {
+            $client = Container::getInstance()->make(ClientRepository::class)->persistClientEntity($authCodeEntity->getClient());
+            $redirectUri = $authCodeEntity->getRedirectUri();
+
+            if (! is_null($redirectUri) && ! (new RedirectUriValidator($client->getRedirectUri()))->validateRedirectUri($redirectUri)) {
+                throw OAuthServerException::accessDenied('The redirect URI is no longer registered for the client.');
+            }
+
+            $authCodeEntity->setClient($client);
         }
 
         Passport::authCode()->forceFill([

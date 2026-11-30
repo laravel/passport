@@ -30,12 +30,21 @@ class ClientRepository
     protected const STATELESS_NAMESPACE = 'e62ba4a3-dafc-4450-8638-0e73b8a9aed1';
 
     /**
+     * The UUID namespace used to derive the keys of unsaved resolved clients.
+     */
+    protected const RESOLVED_NAMESPACE = '7f3c1b0e-5a2d-4c8e-9b61-2d4f8a6e0c13';
+
+    /**
      * Get a client by the given ID.
      */
     public function find(string|int $id): ?Client
     {
         if ($this->isStatelessIdentifier($id)) {
             return once(fn () => $this->findStateless($id));
+        }
+
+        if ($this->isResolvableIdentifier($id)) {
+            return $this->findResolved((string) $id);
         }
 
         $client = Passport::client();
@@ -46,6 +55,69 @@ class ClientRepository
         }
 
         return once(fn () => Passport::client()->newQuery()->find($id));
+    }
+
+    /**
+     * Determine if the given identifier should be passed to the client resolver.
+     */
+    public function isResolvableIdentifier(string|int $id): bool
+    {
+        if (! Passport::$clientResolver || ! Passport::$clientUuids || $this->isStatelessIdentifier($id)) {
+            return false;
+        }
+
+        $client = Passport::client();
+
+        return ! (fn () => $this->isValidUniqueId($id))->call($client);
+    }
+
+    /**
+     * Get the client for the given identifier using the client resolver.
+     */
+    protected function findResolved(string $id): ?Client
+    {
+        $key = Uuid::uuid5(static::RESOLVED_NAMESPACE, $id)->toString();
+        $resolver = Passport::$clientResolver;
+
+        $stored = once(fn () => Passport::client()->newQuery()->find($key));
+        $client = once(fn () => $resolver($id, $stored));
+
+        if ($client?->exists) {
+            return $client;
+        }
+
+        if ($stored || is_null($client)) {
+            return $stored;
+        }
+
+        return once(fn () => $this->prepareResolved($client, $key));
+    }
+
+    /**
+     * Restrict the given unsaved resolved client to the authorization code grant.
+     *
+     * @throws \LogicException
+     */
+    protected function prepareResolved(Client $client, string $key): ?Client
+    {
+        $columns = $client->getConnection()->getSchemaBuilder()->getColumnListing($client->getTable());
+
+        if (! in_array('grant_types', $columns)) {
+            throw new LogicException('Unsaved resolved clients require the "grant_types" column.');
+        }
+
+        if (Passport::authCode()->newQuery()->where('client_id', $key)->exists() ||
+            Passport::token()->newQuery()->where('client_id', $key)->exists()) {
+            return null;
+        }
+
+        return $client->forceFill([
+            'secret' => null,
+            'provider' => null,
+            'revoked' => (bool) $client->revoked,
+            ...$this->redirectAndGrantAttributes($columns, ['authorization_code', 'refresh_token'], $client->redirect_uris),
+            $client->getKeyName() => $key,
+        ]);
     }
 
     /**

@@ -50,7 +50,8 @@ class ClientRepository implements ClientRepositoryInterface
      */
     public function persistClientEntity(ClientEntityInterface $client): ClientEntityInterface
     {
-        if (! $this->clients->isStatelessIdentifier($client->getIdentifier())) {
+        if (! $this->clients->isStatelessIdentifier($client->getIdentifier()) &&
+            ! $this->clients->isResolvableIdentifier($client->getIdentifier())) {
             return $client;
         }
 
