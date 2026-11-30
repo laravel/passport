@@ -164,6 +164,13 @@ class Passport
     public static ?Closure $tokenEncryptionKeyCallback = null;
 
     /**
+     * The callback that should be used to resolve clients by their identifier.
+     *
+     * @var (\Closure(string, \Laravel\Passport\Client|null): (\Laravel\Passport\Client|null))|null
+     */
+    public static ?Closure $clientResolver = null;
+
+    /**
      * Indicates the scope should inherit its parent scope.
      */
     public static bool $withInheritedScopes = false;
@@ -624,6 +631,16 @@ class Passport
     public static function encryptTokensUsing(?Closure $callback): void
     {
         static::$tokenEncryptionKeyCallback = $callback;
+    }
+
+    /**
+     * Specify the callback that should be used to resolve clients by their identifier.
+     *
+     * @param  (\Closure(string, \Laravel\Passport\Client|null): (\Laravel\Passport\Client|null))|null  $callback
+     */
+    public static function resolveClientsUsing(?Closure $callback): void
+    {
+        static::$clientResolver = $callback;
     }
 
     /**
