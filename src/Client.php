@@ -14,6 +14,12 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Str;
 use Laravel\Passport\Database\Factories\ClientFactory;
 
+/**
+ * @property string[] $redirect_uris
+ * @property string[] $grant_types
+ * @property ?string $secret
+ * @property-read ?string $plain_secret
+ */
 class Client extends Model
 {
     /** @use \Illuminate\Database\Eloquent\Factories\HasFactory<\Laravel\Passport\Database\Factories\ClientFactory> */
