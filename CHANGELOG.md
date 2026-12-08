@@ -1,6 +1,22 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/passport/compare/v13.12.0...13.x)
+## [Unreleased](https://github.com/laravel/passport/compare/v13.13.0...13.x)
+
+## [v13.13.0](https://github.com/laravel/passport/compare/v13.12.0...v13.13.0) - 2026-12-07
+
+### What's Changed
+
+* Restore phpseclib 3 support by [@bytestream](https://github.com/bytestream) in https://github.com/laravel/passport/pull/1968
+* Add stateless authorization code grant clients by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1969
+* Add client resolver for custom client identifiers by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1970
+* Help PHPStan understand the client properties by [@lode](https://github.com/lode) in https://github.com/laravel/passport/pull/1972
+
+### New Contributors
+
+* [@bytestream](https://github.com/bytestream) made their first contribution in https://github.com/laravel/passport/pull/1968
+* [@lode](https://github.com/lode) made their first contribution in https://github.com/laravel/passport/pull/1972
+
+**Full Changelog**: https://github.com/laravel/passport/compare/v13.12.0...v13.13.0
 
 ## [v13.12.0](https://github.com/laravel/passport/compare/v13.11.0...v13.12.0) - 2026-11-12
 
