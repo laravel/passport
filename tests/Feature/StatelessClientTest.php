@@ -230,6 +230,37 @@ class StatelessClientTest extends PassportTestCase
         $this->assertSame(0, Passport::client()->newQuery()->count());
     }
 
+    public function testRefreshTokensOfADeletedClientAreNotAcceptedWhenTheClientIsRestored()
+    {
+        $clientId = $this->clients()->createStatelessAuthorizationCodeGrantClient('Example', [self::REDIRECT]);
+
+        [$code, $verifier] = $this->authorize($clientId, UserFactory::new()->create());
+
+        Once::flush();
+        $refreshToken = $this->post('/oauth/token', [
+            'grant_type' => 'authorization_code',
+            'client_id' => $clientId,
+            'redirect_uri' => self::REDIRECT,
+            'code' => $code,
+            'code_verifier' => $verifier,
+        ])->assertOk()->json('refresh_token');
+
+        $client = Passport::client()->newQuery()->sole();
+        $client->tokens()->delete();
+        $client->authCodes()->delete();
+        $client->delete();
+
+        Once::flush();
+        $this->authorize($clientId, UserFactory::new()->create());
+
+        Once::flush();
+        $this->post('/oauth/token', [
+            'grant_type' => 'refresh_token',
+            'client_id' => $clientId,
+            'refresh_token' => $refreshToken,
+        ])->assertStatus(400)->assertJsonPath('error', 'invalid_grant');
+    }
+
     public function testInvalidIdentifiersAreRejected()
     {
         $clientId = $this->clients()->createStatelessAuthorizationCodeGrantClient('Example', [self::REDIRECT]);

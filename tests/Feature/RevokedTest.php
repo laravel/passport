@@ -157,6 +157,9 @@ class RevokedTest extends PassportTestCase
     {
         $accessToken = new AccessToken('1', [], new Client('clientId'));
         $accessToken->setIdentifier('accessTokenId');
+        $accessToken->setExpiryDateTime(CarbonImmutable::now());
+
+        $this->accessTokenRepository()->persistNewAccessToken($accessToken);
 
         $refreshToken = new RefreshToken;
         $refreshToken->setIdentifier($id);
