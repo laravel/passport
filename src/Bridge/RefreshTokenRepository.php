@@ -54,6 +54,10 @@ class RefreshTokenRepository implements RefreshTokenRepositoryInterface
      */
     public function isRefreshTokenRevoked(string $tokenId): bool
     {
-        return Passport::refreshToken()->newQuery()->whereKey($tokenId)->where('revoked', false)->doesntExist();
+        return Passport::refreshToken()->newQuery()
+            ->whereKey($tokenId)
+            ->where('revoked', false)
+            ->whereHas('accessToken')
+            ->doesntExist();
     }
 }
