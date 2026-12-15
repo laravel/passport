@@ -1,6 +1,15 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/passport/compare/v13.13.0...13.x)
+## [Unreleased](https://github.com/laravel/passport/compare/v13.14.0...13.x)
+
+## [v13.14.0](https://github.com/laravel/passport/compare/v13.13.0...v13.14.0) - 2026-12-14
+
+### What's Changed
+
+* Use the client model to detect resolvable client identifiers by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1971
+* Treat refresh tokens without an access token as revoked by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1973
+
+**Full Changelog**: https://github.com/laravel/passport/compare/v13.13.0...v13.14.0
 
 ## [v13.13.0](https://github.com/laravel/passport/compare/v13.12.0...v13.13.0) - 2026-12-07
 
@@ -23,7 +32,7 @@
 ### What's Changed
 
 * Dependency floor bump by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1960
-* [13.x] Allow compatible phpseclib updates by [@raghavji2050](https://github.com/raghavji2050) in https://github.com/laravel/passport/pull/1961
+* \[13.x\] Allow compatible phpseclib updates by [@raghavji2050](https://github.com/raghavji2050) in https://github.com/laravel/passport/pull/1961
 
 ### New Contributors
 
@@ -38,7 +47,7 @@
 * Remove security policy in favor of the org-wide default by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1954
 * Test Improvements by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1955
 * Experimental supports for PHP 8.6 by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1953
-* Bump shivammathur/setup-php from 2.37.2 to 2.40.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/passport/pull/1956
+* Bump shivammathur/setup-php from 2.37.2 to 2.40.0 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/passport/pull/1956
 
 **Full Changelog**: https://github.com/laravel/passport/compare/v13.10.0...v13.11.0
 
@@ -47,15 +56,15 @@
 * Test Improvements by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1946
 * Test Improvements by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1947
 * Fix `passport:purge` preserve Access Tokens linked to active Refresh Tokens by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1949
-* [13.x] Return invalid client for malformed UUID client IDs by [@0x15f](https://github.com/0x15f) in https://github.com/laravel/passport/pull/1950
-* [13.x] Make `Passport::clientCredentialsTokensExpireIn()` non-nullable by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1952
-* [13.x] Fix validation of client unique IDs by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1951
+* \[13.x\] Return invalid client for malformed UUID client IDs by [@0x15f](https://github.com/0x15f) in https://github.com/laravel/passport/pull/1950
+* \[13.x\] Make `Passport::clientCredentialsTokensExpireIn()` non-nullable by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1952
+* \[13.x\] Fix validation of client unique IDs by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1951
 
 ## [v13.9.0](https://github.com/laravel/passport/compare/v13.8.0...v13.9.0) - 2026-09-28
 
 * Fix JSON API client lookups for owner columns by [@jasonmccreary](https://github.com/jasonmccreary) in https://github.com/laravel/passport/pull/1943
 * Migration from Mockery to Double by [@jasonmccreary](https://github.com/jasonmccreary) in https://github.com/laravel/passport/pull/1942
-* [13.x] Fix CI and consolidate HTTP tests by [@jasonmccreary](https://github.com/jasonmccreary) in https://github.com/laravel/passport/pull/1944
+* \[13.x\] Fix CI and consolidate HTTP tests by [@jasonmccreary](https://github.com/jasonmccreary) in https://github.com/laravel/passport/pull/1944
 * Bump to Double v1 by [@jasonmccreary](https://github.com/jasonmccreary) in https://github.com/laravel/passport/pull/1945
 
 ## [v13.8.0](https://github.com/laravel/passport/compare/v13.7.6...v13.8.0) - 2026-08-28
@@ -64,16 +73,16 @@
 
 ## [v13.7.6](https://github.com/laravel/passport/compare/v13.7.5...v13.7.6) - 2026-07-22
 
-* [13.x] Clarify grant_types migration is required for integer-based cl… by [@jaapredeker](https://github.com/jaapredeker) in https://github.com/laravel/passport/pull/1913
+* \[13.x\] Clarify grant_types migration is required for integer-based cl… by [@jaapredeker](https://github.com/jaapredeker) in https://github.com/laravel/passport/pull/1913
 * Pin GitHub Actions to commit SHAs and add Dependabot config by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/passport/pull/1915
-* Bump shivammathur/setup-php from 2.37.0 to 2.37.1 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/passport/pull/1921
+* Bump shivammathur/setup-php from 2.37.0 to 2.37.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/passport/pull/1921
 * Add Dependabot cooldown of 5 days by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/passport/pull/1922
 * Enable Dependabot auto-merge by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/passport/pull/1928
-* Bump actions/checkout from 6.0.2 to 6.0.3 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/passport/pull/1931
-* Bump shivammathur/setup-php from 2.37.1 to 2.37.2 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/passport/pull/1933
-* Bump actions/checkout from 6.0.3 to 7.0.0 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/passport/pull/1935
+* Bump actions/checkout from 6.0.2 to 6.0.3 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/passport/pull/1931
+* Bump shivammathur/setup-php from 2.37.1 to 2.37.2 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/passport/pull/1933
+* Bump actions/checkout from 6.0.3 to 7.0.0 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/passport/pull/1935
 * Fix enum support for database connection name by [@rickgoemans](https://github.com/rickgoemans) in https://github.com/laravel/passport/pull/1936
-* Bump actions/checkout from 7.0.0 to 7.0.1 in the github-actions group by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/laravel/passport/pull/1937
+* Bump actions/checkout from 7.0.0 to 7.0.1 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/passport/pull/1937
 
 ## [v13.7.5](https://github.com/laravel/passport/compare/v13.7.4...v13.7.5) - 2026-04-16
 
@@ -82,25 +91,25 @@
 
 ## [v13.7.4](https://github.com/laravel/passport/compare/v13.7.3...v13.7.4) - 2026-04-09
 
-* [13.x] Support space-delimited prompt parameter by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1906
+* \[13.x\] Support space-delimited prompt parameter by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1906
 
 ## [v13.7.3](https://github.com/laravel/passport/compare/v13.7.2...v13.7.3) - 2026-04-07
 
-* [13.x] Fix session JSON serialization by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1905
+* \[13.x\] Fix session JSON serialization by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1905
 
 ## [v13.7.2](https://github.com/laravel/passport/compare/v13.7.1...v13.7.2) - 2026-04-02
 
-* [13.X] fix: resolve user as null when user ID matches client ID on integer key setups by [@Can-Kar](https://github.com/Can-Kar) in https://github.com/laravel/passport/pull/1902
+* \[13.X\] fix: resolve user as null when user ID matches client ID on integer key setups by [@Can-Kar](https://github.com/Can-Kar) in https://github.com/laravel/passport/pull/1902
 
 > This change permanently invalidates client credential tokens for any user whose user ID happens to match the client ID of the token issuer.
-
+>
 ## [v13.7.1](https://github.com/laravel/passport/compare/v13.7.0...v13.7.1) - 2026-04-01
 
 * Prevent user impersonation via client credentials token by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1901
 
 ## [v13.7.0](https://github.com/laravel/passport/compare/v13.6.0...v13.7.0) - 2026-03-21
 
-* [13.x] Add  middleware attribute by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1897
+* \[13.x\] Add  middleware attribute by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1897
 
 ## [v13.6.0](https://github.com/laravel/passport/compare/v13.5.0...v13.6.0) - 2026-03-05
 
@@ -117,26 +126,26 @@
 
 ## [v13.4.4](https://github.com/laravel/passport/compare/v13.4.3...v13.4.4) - 2026-02-09
 
-* [13.x] Supports Laravel 13 by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1885
-* [13.x] Add `can` and `cant` methods to `Token` model by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1882
+* \[13.x\] Supports Laravel 13 by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1885
+* \[13.x\] Add `can` and `cant` methods to `Token` model by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1882
 
 ## [v13.4.3](https://github.com/laravel/passport/compare/v13.4.2...v13.4.3) - 2025-12-22
 
-* [13.x] Allow `firebase/php-jwt` v7 by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1879
+* \[13.x\] Allow `firebase/php-jwt` v7 by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1879
 
 ## [v13.4.2](https://github.com/laravel/passport/compare/v13.4.1...v13.4.2) - 2025-12-15
 
-* [13.x] PHP 8.5 Compatibility by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1869
+* \[13.x\] PHP 8.5 Compatibility by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1869
 * Remove the usage of deprecated `$request->get()` by [@hivokas](https://github.com/hivokas) in https://github.com/laravel/passport/pull/1873
-* [13.x] Allow setting the client with `Passport::actingAs()` by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1876
+* \[13.x\] Allow setting the client with `Passport::actingAs()` by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1876
 
 ## [v13.4.1](https://github.com/laravel/passport/compare/v13.4.0...v13.4.1) - 2025-11-21
 
-* [13.x] Fix possible 500 error when retrieving user on token guard by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1871
+* \[13.x\] Fix possible 500 error when retrieving user on token guard by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1871
 
 ## [v13.4.0](https://github.com/laravel/passport/compare/v13.3.0...v13.4.0) - 2025-11-02
 
-* [13.x] Add static setter for authorizationServerResponseType by [@RSpeekenbrink](https://github.com/RSpeekenbrink) in https://github.com/laravel/passport/pull/1867
+* \[13.x\] Add static setter for authorizationServerResponseType by [@RSpeekenbrink](https://github.com/RSpeekenbrink) in https://github.com/laravel/passport/pull/1867
 
 ## [v13.3.0](https://github.com/laravel/passport/compare/v13.2.2...v13.3.0) - 2025-10-26
 
@@ -146,43 +155,43 @@
 ## [v13.2.2](https://github.com/laravel/passport/compare/v13.2.1...v13.2.2) - 2025-10-10
 
 * Fix »OAuth Client Table Changes« migration snippet in the upgrade guide by [@hettiger](https://github.com/hettiger) in https://github.com/laravel/passport/pull/1859
-* [13.x] Fix accessing the plain secret after creating a new confidential client via deprecated `ClientController::store` by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1861
+* \[13.x\] Fix accessing the plain secret after creating a new confidential client via deprecated `ClientController::store` by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1861
 
 ## [v13.2.1](https://github.com/laravel/passport/compare/v13.2.0...v13.2.1) - 2025-09-15
 
-* [13.x] add trailing commas in multiline constructor signatures by [@browner12](https://github.com/browner12) in https://github.com/laravel/passport/pull/1848
+* \[13.x\] add trailing commas in multiline constructor signatures by [@browner12](https://github.com/browner12) in https://github.com/laravel/passport/pull/1848
 * Update Client Model by [@samsin33](https://github.com/samsin33) in https://github.com/laravel/passport/pull/1850
-* [13.x] Test Improvements by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1853
-* [13.x] Fix issuing PAT with configured trusted hosts by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1852
+* \[13.x\] Test Improvements by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1853
+* \[13.x\] Fix issuing PAT with configured trusted hosts by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1852
 
 ## [v13.2.0](https://github.com/laravel/passport/compare/v13.1.0...v13.2.0) - 2025-08-19
 
-* [13.x] Added device code grant exception to purge command by [@SuperDJ](https://github.com/SuperDJ) in https://github.com/laravel/passport/pull/1846
+* \[13.x\] Added device code grant exception to purge command by [@SuperDJ](https://github.com/SuperDJ) in https://github.com/laravel/passport/pull/1846
 
 ## [v13.1.0](https://github.com/laravel/passport/compare/v13.0.6...v13.1.0) - 2025-08-07
 
-* [13.x] Add an option to disable device code grant by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1842
-* [13.x] Add an upgrade guide entry for key file permissions by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1841
-* [13.x] Fallback to list of auth user providers if no auth guard for Passport is defined by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1840
-* [13.x] Add an optional migration for `oauth_clients` table to the upgrade guide by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1843
+* \[13.x\] Add an option to disable device code grant by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1842
+* \[13.x\] Add an upgrade guide entry for key file permissions by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1841
+* \[13.x\] Fallback to list of auth user providers if no auth guard for Passport is defined by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1840
+* \[13.x\] Add an optional migration for `oauth_clients` table to the upgrade guide by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1843
 * Fix viewPrefix Method to Match Documentation Example by [@trippo](https://github.com/trippo) in https://github.com/laravel/passport/pull/1844
 
 ## [v13.0.6](https://github.com/laravel/passport/compare/v13.0.5...v13.0.6) - 2025-07-10
 
-* [13.x] Fix broken token relation when auth identifier is not PK by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1835
+* \[13.x\] Fix broken token relation when auth identifier is not PK by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1835
 
 ## [v13.0.5](https://github.com/laravel/passport/compare/v13.0.4...v13.0.5) - 2025-06-12
 
-* [13.x] Fix Exception Caused by Missing `AccessToken` Attributes by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1829
+* \[13.x\] Fix Exception Caused by Missing `AccessToken` Attributes by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1829
 
 ## [v13.0.4](https://github.com/laravel/passport/compare/v13.0.3...v13.0.4) - 2025-06-06
 
-* [13.x] Fix skipping authorization consent when no scopes are requested by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1825
-* [13.x] Document changes to `oauth_clients` table in upgrade guide by [@gdebrauwer](https://github.com/gdebrauwer) in https://github.com/laravel/passport/pull/1823
+* \[13.x\] Fix skipping authorization consent when no scopes are requested by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1825
+* \[13.x\] Document changes to `oauth_clients` table in upgrade guide by [@gdebrauwer](https://github.com/gdebrauwer) in https://github.com/laravel/passport/pull/1823
 
 ## [v13.0.3](https://github.com/laravel/passport/compare/v13.0.2...v13.0.3) - 2025-06-02
 
-* [13.x] Fix object returned by mocked `validateAuthenticatedRequest()` method in `Passport::actingAsClient()` method by [@gdebrauwer](https://github.com/gdebrauwer) in https://github.com/laravel/passport/pull/1822
+* \[13.x\] Fix object returned by mocked `validateAuthenticatedRequest()` method in `Passport::actingAsClient()` method by [@gdebrauwer](https://github.com/gdebrauwer) in https://github.com/laravel/passport/pull/1822
 
 ## [v13.0.2](https://github.com/laravel/passport/compare/v13.0.1...v13.0.2) - 2025-05-27
 
@@ -191,51 +200,51 @@
 
 ## [v13.0.1](https://github.com/laravel/passport/compare/v13.0.0...v13.0.1) - 2025-05-07
 
-* [13.x] Fix access to undefined route by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1812
-* [13.x] Fix access to uninitialised typed static property by [@owenvoke](https://github.com/owenvoke) in https://github.com/laravel/passport/pull/1811
+* \[13.x\] Fix access to undefined route by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1812
+* \[13.x\] Fix access to uninitialised typed static property by [@owenvoke](https://github.com/owenvoke) in https://github.com/laravel/passport/pull/1811
 * Use isset to check for initialisation by [@patrickomeara](https://github.com/patrickomeara) in https://github.com/laravel/passport/pull/1813
-* [13.x] Fix middleware type error by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1815
+* \[13.x\] Fix middleware type error by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1815
 
 ## [v13.0.0](https://github.com/laravel/passport/compare/v12.4.2...v13.0.0) - 2025-04-25
 
-* [13.x] Support OAuth2 Server v9 by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1734
-* [13.x] Always hash client secret by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1745
-* [13.x] Remove redundant PAT client table and model by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1749
-* [13.x] Fix determining revoked records by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1751
-* [13.x] Use the `oauth_scopes` property of the bearer token on `TokenGuard` by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1755
-* [13.x] Refactor migrations by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1759
-* [13.x] Cleanup by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1758
-* [13.x] Use unique IDs on client model by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1757
-* [13.x] Force confidential PAT client by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1761
-* [13.x] Fix register a custom rendering closure for `OAuthServerException` by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1763
-* [13.x] Use UUID to identify clients by default by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1764
-* [13.x] Disable PAT requests by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1766
-* [13.x] Cleanup and add feature tests by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1767
-* [13.x] Always validate auth token  by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1769
-* [13.x] Configure the user provider for PAT by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1768
-* [13.x] Fix user-token relations by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1773
-* [13.x] Make client RFC compatible by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1744
-* [13.x] Fix skipping consent prompt by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1777
-* [13.x] Improve issuing PATs by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1780
-* [13.x] Fix clients confidentiality by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1782
-* [13.x] Make Passport headless (Support Laravel Jetstream and Breeze) by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1771
-* [13.x] Improve performance, fix minor bugs, and add tests by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1783
+* \[13.x\] Support OAuth2 Server v9 by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1734
+* \[13.x\] Always hash client secret by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1745
+* \[13.x\] Remove redundant PAT client table and model by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1749
+* \[13.x\] Fix determining revoked records by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1751
+* \[13.x\] Use the `oauth_scopes` property of the bearer token on `TokenGuard` by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1755
+* \[13.x\] Refactor migrations by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1759
+* \[13.x\] Cleanup by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1758
+* \[13.x\] Use unique IDs on client model by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1757
+* \[13.x\] Force confidential PAT client by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1761
+* \[13.x\] Fix register a custom rendering closure for `OAuthServerException` by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1763
+* \[13.x\] Use UUID to identify clients by default by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1764
+* \[13.x\] Disable PAT requests by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1766
+* \[13.x\] Cleanup and add feature tests by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1767
+* \[13.x\] Always validate auth token  by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1769
+* \[13.x\] Configure the user provider for PAT by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1768
+* \[13.x\] Fix user-token relations by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1773
+* \[13.x\] Make client RFC compatible by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1744
+* \[13.x\] Fix skipping consent prompt by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1777
+* \[13.x\] Improve issuing PATs by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1780
+* \[13.x\] Fix clients confidentiality by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1782
+* \[13.x\] Make Passport headless (Support Laravel Jetstream and Breeze) by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1771
+* \[13.x\] Improve performance, fix minor bugs, and add tests by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1783
 * bug: mockery not setup correctly by [@JimTools](https://github.com/JimTools) in https://github.com/laravel/passport/pull/1785
-* [13.x] Cleanup, improve types and tests by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1788
-* [13.x] Enhance error responses by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1791
-* [13.x] Rename `CheckClientCredentials` middleware by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1792
-* [13.x] Improve resolving and converting PSR responses by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1793
-* [13.x] Deprecate JSON API by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1778
-* [13.x] Add new `EnsureClientIsResourceOwner` middleware by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1794
-* [13.x] Make revoking refresh tokens optional by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1790
-* [13.x] Validate key files' permissions by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1789
-* [13.x] Determine if the client handles the specified grant by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1762
-* [13.x] Device Authorization Grant RFC8628 by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1750
-* [13.x] Release Passport 13.x by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1797
+* \[13.x\] Cleanup, improve types and tests by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1788
+* \[13.x\] Enhance error responses by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1791
+* \[13.x\] Rename `CheckClientCredentials` middleware by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1792
+* \[13.x\] Improve resolving and converting PSR responses by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1793
+* \[13.x\] Deprecate JSON API by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1778
+* \[13.x\] Add new `EnsureClientIsResourceOwner` middleware by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1794
+* \[13.x\] Make revoking refresh tokens optional by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1790
+* \[13.x\] Validate key files' permissions by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1789
+* \[13.x\] Determine if the client handles the specified grant by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1762
+* \[13.x\] Device Authorization Grant RFC8628 by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1750
+* \[13.x\] Release Passport 13.x by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1797
 
 ## [v12.4.2](https://github.com/laravel/passport/compare/v12.4.1...v12.4.2) - 2025-02-12
 
-* [12.x] Update property annotation for $userId to match constructor type by [@ukkok](https://github.com/ukkok) in https://github.com/laravel/passport/pull/1805
+* \[12.x\] Update property annotation for $userId to match constructor type by [@ukkok](https://github.com/ukkok) in https://github.com/laravel/passport/pull/1805
 
 ## [v12.4.1](https://github.com/laravel/passport/compare/v12.4.0...v12.4.1) - 2025-01-28
 
@@ -243,7 +252,7 @@
 
 ## [v12.4.0](https://github.com/laravel/passport/compare/v12.3.1...v12.4.0) - 2025-01-13
 
-* [12.x] Supports PHP 8.4 by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1799
+* \[12.x\] Supports PHP 8.4 by [@crynobone](https://github.com/crynobone) in https://github.com/laravel/passport/pull/1799
 
 ## [v12.3.1](https://github.com/laravel/passport/compare/v12.3.0...v12.3.1) - 2024-11-11
 
@@ -252,19 +261,19 @@
 
 ## [v12.3.0](https://github.com/laravel/passport/compare/v12.2.1...v12.3.0) - 2024-08-05
 
-* [12.x] Add access token revoked event by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1776
+* \[12.x\] Add access token revoked event by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1776
 
 ## [v12.2.1](https://github.com/laravel/passport/compare/v12.2.0...v12.2.1) - 2024-07-10
 
-* [12.x] Fix purge command by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1772
+* \[12.x\] Fix purge command by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1772
 
 ## [v12.2.0](https://github.com/laravel/passport/compare/v12.1.0...v12.2.0) - 2024-04-17
 
-* [12.x] Add `refreshToken` relation to `Token` model by [@gdebrauwer](https://github.com/gdebrauwer) in https://github.com/laravel/passport/pull/1739
+* \[12.x\] Add `refreshToken` relation to `Token` model by [@gdebrauwer](https://github.com/gdebrauwer) in https://github.com/laravel/passport/pull/1739
 
 ## [v12.1.0](https://github.com/laravel/passport/compare/v12.0.3...v12.1.0) - 2024-04-15
 
-* [12.x] Make Passport's database connection configurable by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1738
+* \[12.x\] Make Passport's database connection configurable by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1738
 
 ## [v12.0.3](https://github.com/laravel/passport/compare/v12.0.2...v12.0.3) - 2024-04-05
 
@@ -272,21 +281,21 @@
 
 ## [v12.0.2](https://github.com/laravel/passport/compare/v12.0.1...v12.0.2) - 2024-03-21
 
-* [12.x] Make commands lazy by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/passport/pull/1731
-* [12.x] Allow token "expires in" to be defined as date interval by [@jacobmllr95](https://github.com/jacobmllr95) in https://github.com/laravel/passport/pull/1733
+* \[12.x\] Make commands lazy by [@timacdonald](https://github.com/timacdonald) in https://github.com/laravel/passport/pull/1731
+* \[12.x\] Allow token "expires in" to be defined as date interval by [@jacobmllr95](https://github.com/jacobmllr95) in https://github.com/laravel/passport/pull/1733
 
 ## [v12.0.1](https://github.com/laravel/passport/compare/v12.0.0...v12.0.1) - 2024-03-14
 
-* [12.x] Cast session lifetime to int by [@kindslayer](https://github.com/kindslayer) in https://github.com/laravel/passport/pull/1727
-* [12.x] Fixes used version of L9 by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/passport/pull/1730
+* \[12.x\] Cast session lifetime to int by [@kindslayer](https://github.com/kindslayer) in https://github.com/laravel/passport/pull/1727
+* \[12.x\] Fixes used version of L9 by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/passport/pull/1730
 
 ## [v12.0.0](https://github.com/laravel/passport/compare/v11.10.6...v12.0.0) - 2024-03-12
 
-* [12.x] Adds Laravel 11 support by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/passport/pull/1702
-* [12.x] Disable password grant by default by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1715
-* [12.x] Make `Client::$plainSecret` public by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1719
-* [12.x] Use more secure key permissions by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1721
-* [12.x] Enhance console commands by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1724
+* \[12.x\] Adds Laravel 11 support by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/passport/pull/1702
+* \[12.x\] Disable password grant by default by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1715
+* \[12.x\] Make `Client::$plainSecret` public by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1719
+* \[12.x\] Use more secure key permissions by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1721
+* \[12.x\] Enhance console commands by [@hafezdivandari](https://github.com/hafezdivandari) in https://github.com/laravel/passport/pull/1724
 
 ## [v11.10.6](https://github.com/laravel/passport/compare/v11.10.5...v11.10.6) - 2024-03-01
 
@@ -294,12 +303,12 @@
 
 ## [v11.10.5](https://github.com/laravel/passport/compare/v11.10.4...v11.10.5) - 2024-02-09
 
-* [11.x] Fix getting/setting client scopes and grant types by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1717
+* \[11.x\] Fix getting/setting client scopes and grant types by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1717
 
 ## [v11.10.4](https://github.com/laravel/passport/compare/v11.10.2...v11.10.4) - 2024-01-30
 
 * Consistently retrieve client uuids value from Passport by [@rojtjo](https://github.com/rojtjo) in https://github.com/laravel/passport/pull/1711
-* [11.x] Allow developers to disable the password grant type by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1712
+* \[11.x\] Allow developers to disable the password grant type by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1712
 
 ## [v11.10.2](https://github.com/laravel/passport/compare/v11.10.1...v11.10.2) - 2024-01-17
 
@@ -307,12 +316,12 @@
 
 ## [v11.10.1](https://github.com/laravel/passport/compare/v11.10.0...v11.10.1) - 2024-01-10
 
-* [11.x] Allow unsetting a user's access token by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1698
-* [11.x] Add getGrantTypesAttribute method to fix Eloquent strict mode error by [@gdebrauwer](https://github.com/gdebrauwer) in https://github.com/laravel/passport/pull/1705
+* \[11.x\] Allow unsetting a user's access token by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1698
+* \[11.x\] Add getGrantTypesAttribute method to fix Eloquent strict mode error by [@gdebrauwer](https://github.com/gdebrauwer) in https://github.com/laravel/passport/pull/1705
 
 ## [v11.10.0](https://github.com/laravel/passport/compare/v11.9.2...v11.10.0) - 2023-11-02
 
-- [11.x] Named static methods for middleware by [@michaelnabil230](https://github.com/michaelnabil230) in https://github.com/laravel/passport/pull/1695
+- \[11.x\] Named static methods for middleware by [@michaelnabil230](https://github.com/michaelnabil230) in https://github.com/laravel/passport/pull/1695
 - Simplify Conditional Statement by [@michaelnabil230](https://github.com/michaelnabil230) in https://github.com/laravel/passport/pull/1696
 
 ## [v11.9.2](https://github.com/laravel/passport/compare/v11.9.1...v11.9.2) - 2023-10-16
@@ -321,12 +330,12 @@
 
 ## [v11.9.1](https://github.com/laravel/passport/compare/v11.9.0...v11.9.1) - 2023-09-01
 
-- [11.x] Allow scope repository to be constructed without parameters by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1686
+- \[11.x\] Allow scope repository to be constructed without parameters by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1686
 
 ## [v11.9.0](https://github.com/laravel/passport/compare/v11.8.8...v11.9.0) - 2023-08-29
 
-- [11.x] Add the ability to limit scopes by client by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1682
-- [11.x] Add support for inherited scopes when limiting scopes on clients by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1683
+- \[11.x\] Add the ability to limit scopes by client by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1682
+- \[11.x\] Add support for inherited scopes when limiting scopes on clients by [@axlon](https://github.com/axlon) in https://github.com/laravel/passport/pull/1683
 
 ## [v11.8.8](https://github.com/laravel/passport/compare/v11.8.7...v11.8.8) - 2023-07-07
 
@@ -336,7 +345,7 @@
 
 ## [v11.8.7](https://github.com/laravel/passport/compare/v11.8.6...v11.8.7) - 2023-04-28
 
-- Revert "[11.x] Add Provider Guard to ClientRepository for Personal Access Clients" by @driesvints in https://github.com/laravel/passport/pull/1658
+- Revert "\[11.x\] Add Provider Guard to ClientRepository for Personal Access Clients" by @driesvints in https://github.com/laravel/passport/pull/1658
 
 ## [v11.8.6](https://github.com/laravel/passport/compare/v11.8.5...v11.8.6) - 2023-04-24
 
