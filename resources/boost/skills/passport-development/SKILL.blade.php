@@ -15,7 +15,7 @@ metadata:
 **Always use `search-docs` before writing Passport code.** The documentation covers every grant type, configuration option, and edge case in detail. This skill teaches you how to navigate Passport — the docs have the implementation specifics.
 
 ```
-search-docs(queries: ["Passport installation"], packages: ["laravel/framework@12.x"])
+search-docs(queries: ["Passport installation"], packages: ["laravel/framework"])
 ```
 
 The Passport docs live under the `laravel/framework` package — not `laravel/passport`.
