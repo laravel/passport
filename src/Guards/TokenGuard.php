@@ -177,7 +177,11 @@ class TokenGuard implements Guard
         } catch (OAuthServerException $e) {
             $this->request->headers->set('Authorization', '', true);
 
-            report($e);
+            // A rejected token is a client error and results in an unauthenticated
+            // request. Only authorization server faults are worth being reported.
+            if ($e->getHttpStatusCode() >= 500) {
+                report($e);
+            }
 
             return null;
         }

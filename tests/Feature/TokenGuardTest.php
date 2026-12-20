@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Once;
 use Laravel\Passport\Database\Factories\ClientFactory;
 use League\OAuth2\Server\Exception\OAuthServerException;
+use League\OAuth2\Server\ResourceServer;
 use Orchestra\Testbench\Concerns\WithLaravelMigrations;
 use Workbench\Database\Factories\UserFactory;
 
@@ -82,6 +83,23 @@ class TokenGuardTest extends PassportTestCase
         Exceptions::fake();
 
         $this->withToken('invalid')
+            ->getJson('/guard')
+            ->assertJson(['user' => null, 'client' => null]);
+
+        Exceptions::assertNothingReported();
+    }
+
+    public function test_oauth_server_errors_are_reported()
+    {
+        Exceptions::fake();
+
+        $server = $this->createStub(ResourceServer::class);
+        $server->method('validateAuthenticatedRequest')
+            ->willThrowException(OAuthServerException::serverError('Something went wrong.'));
+
+        $this->app->instance(ResourceServer::class, $server);
+
+        $this->withToken('token')
             ->getJson('/guard')
             ->assertJson(['user' => null, 'client' => null]);
 
