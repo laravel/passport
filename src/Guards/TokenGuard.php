@@ -2,6 +2,7 @@
 
 namespace Laravel\Passport\Guards;
 
+use Closure;
 use Exception;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
@@ -43,9 +44,11 @@ class TokenGuard implements Guard
 
     /**
      * Create a new token guard instance.
+     *
+     * @param  \League\OAuth2\Server\ResourceServer|(\Closure(): \League\OAuth2\Server\ResourceServer)  $server
      */
     public function __construct(
-        protected ResourceServer $server,
+        protected ResourceServer|Closure $server,
         PassportUserProvider $provider,
         protected ClientRepository $clients,
         protected Encrypter $encrypter,
@@ -173,7 +176,7 @@ class TokenGuard implements Guard
         $psr = (new PsrHttpFactory)->createRequest($this->request);
 
         try {
-            return $this->server->validateAuthenticatedRequest($psr);
+            return $this->server()->validateAuthenticatedRequest($psr);
         } catch (OAuthServerException $e) {
             $this->request->headers->set('Authorization', '', true);
 
@@ -181,6 +184,18 @@ class TokenGuard implements Guard
 
             return null;
         }
+    }
+
+    /**
+     * Get the resource server instance, resolving it on first use.
+     */
+    protected function server(): ResourceServer
+    {
+        if ($this->server instanceof Closure) {
+            $this->server = ($this->server)();
+        }
+
+        return $this->server;
     }
 
     /**

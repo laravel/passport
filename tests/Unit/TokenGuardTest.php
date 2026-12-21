@@ -340,6 +340,40 @@ class TokenGuardTest extends TestCase
 
         $this->assertEquals($expectedClient, $client);
     }
+
+    public function test_resource_server_is_resolved_only_to_validate_a_bearer_token()
+    {
+        $resourceServer = Double::for(ResourceServer::class);
+        $userProvider = Double::for(PassportUserProvider::class);
+        $clients = Double::for(ClientRepository::class);
+        $encrypter = Double::for(Encrypter::class);
+
+        $resolutions = 0;
+        $resolver = function () use ($resourceServer, &$resolutions) {
+            $resolutions++;
+
+            return $resourceServer;
+        };
+
+        $guard = new TokenGuard($resolver, $userProvider, $clients, $encrypter, Request::create('/'));
+
+        $this->assertNull($guard->user());
+        $this->assertNull($guard->client());
+        $this->assertSame(0, $resolutions);
+
+        $request = Request::create('/');
+        $request->headers->set('Authorization', 'Bearer token');
+
+        $guard = new TokenGuard($resolver, $userProvider, $clients, $encrypter, $request);
+
+        $resourceServer->expects('validateAuthenticatedRequest')->times(2)->returns($psr = Double::for(ServerRequestInterface::class));
+        $psr->allows('getAttribute')->with('oauth_client_id')->returns(1);
+        $clients->expects('findActive')->times(2)->with(1)->returns(null);
+
+        $this->assertNull($guard->user());
+        $this->assertNull($guard->client());
+        $this->assertSame(1, $resolutions);
+    }
 }
 
 class TokenGuardTestClient extends Client
