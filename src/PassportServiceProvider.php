@@ -311,7 +311,7 @@ class PassportServiceProvider extends ServiceProvider
     protected function makeGuard(array $config): TokenGuard
     {
         return new TokenGuard(
-            $this->app->make(ResourceServer::class),
+            fn () => $this->app->make(ResourceServer::class),
             new PassportUserProvider(Auth::createUserProvider($config['provider']), $config['provider']),
             $this->app->make(ClientRepository::class),
             $this->app->make('encrypter'),

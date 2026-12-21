@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Once;
 use Laravel\Passport\Database\Factories\ClientFactory;
 use League\OAuth2\Server\Exception\OAuthServerException;
+use League\OAuth2\Server\ResourceServer;
 use Orchestra\Testbench\Concerns\WithLaravelMigrations;
 use Workbench\Database\Factories\UserFactory;
 
@@ -75,6 +76,18 @@ class TokenGuardTest extends PassportTestCase
                 'same_user' => true,
                 'user_queries' => 0,
             ]);
+    }
+
+    public function test_resource_server_is_not_resolved_without_a_bearer_token()
+    {
+        $this->getJson('/guard')
+            ->assertExactJson([
+                'user' => null,
+                'token' => null,
+                'client' => null,
+            ]);
+
+        $this->assertFalse($this->app->resolved(ResourceServer::class));
     }
 
     public function test_nothing_is_returned_when_oauth_throws_exception()
