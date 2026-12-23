@@ -4,6 +4,7 @@ namespace Laravel\Passport\Bridge;
 
 use Illuminate\Contracts\Hashing\Hasher;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Str;
 use Laravel\Passport\Client as ClientModel;
 use Laravel\Passport\ClientRepository as ClientModelRepository;
 use Laravel\Passport\Passport;
@@ -27,6 +28,10 @@ class ClientRepository implements ClientRepositoryInterface
      */
     public function getClientEntity(string $clientIdentifier): ?ClientEntityInterface
     {
+        if (Passport::$clientResolver && Str::isUuid($clientIdentifier, 5)) {
+            return null;
+        }
+
         $record = $this->clients->findActive($clientIdentifier);
 
         return match (true) {

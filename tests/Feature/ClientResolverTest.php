@@ -269,6 +269,47 @@ class ClientResolverTest extends PassportTestCase
         $this->assertTrue($client->fresh()->revoked);
     }
 
+    public function test_stored_client_is_only_identified_by_its_resolvable_identifier()
+    {
+        $this->resolveUnsavedClient();
+
+        $user = UserFactory::new()->create();
+        [$code, $verifier, $redirect] = $this->authorize(self::CLIENT_URL, 'https://client.example.com/callback', $user);
+
+        Once::flush();
+        $refreshToken = $this->post('/oauth/token', [
+            'grant_type' => 'authorization_code',
+            'client_id' => self::CLIENT_URL,
+            'redirect_uri' => $redirect,
+            'code' => $code,
+            'code_verifier' => $verifier,
+        ])->assertOk()->json('refresh_token');
+
+        $key = Passport::client()->newQuery()->sole()->getKey();
+
+        Once::flush();
+        $this->get('/oauth/authorize?'.http_build_query([
+            'client_id' => $key,
+            'redirect_uri' => $redirect,
+            'response_type' => 'code',
+            'scope' => 'read',
+            'code_challenge' => Str::random(43),
+            'code_challenge_method' => 'S256',
+        ]))->assertStatus(401)->assertJsonPath('error', 'invalid_client');
+
+        $this->post('/oauth/token', [
+            'grant_type' => 'refresh_token',
+            'client_id' => $key,
+            'refresh_token' => $refreshToken,
+        ])->assertStatus(401)->assertJsonPath('error', 'invalid_client');
+
+        $this->post('/oauth/token', [
+            'grant_type' => 'refresh_token',
+            'client_id' => self::CLIENT_URL,
+            'refresh_token' => $refreshToken,
+        ])->assertOk();
+    }
+
     public function test_deleted_unsaved_client_is_not_recreated()
     {
         $this->resolveUnsavedClient(fresh: true);
