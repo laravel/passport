@@ -5,6 +5,7 @@ namespace Laravel\Passport\Http\Controllers;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Laravel\Passport\Bridge\User;
@@ -82,7 +83,8 @@ class AuthorizationController
         $client = $this->clients->find($authRequest->getClient()->getIdentifier());
 
         if ($prompt->doesntContain('consent') &&
-            ($client->skipsAuthorization($user, $scopes) || $this->hasGrantedScopes($user, $client, $scopes))) {
+            ($client->skipsAuthorization($user, $scopes) ||
+             ($this->canReuseConsent($psrRequest, $authRequest) && $this->hasGrantedScopes($user, $client, $scopes)))) {
             return $this->approveRequest($authRequest, $psrResponse);
         }
 
@@ -114,6 +116,22 @@ class AuthorizationController
                 fn (ScopeEntityInterface $scope): string => $scope->getIdentifier()
             )->unique()->all()
         );
+    }
+
+    /**
+     * Determine if a previous approval may be reused for the given authorization request.
+     */
+    protected function canReuseConsent(ServerRequestInterface $psrRequest, AuthorizationRequestInterface $authRequest): bool
+    {
+        if (! $this->clients->isResolvableIdentifier($psrRequest->getQueryParams()['client_id'])) {
+            return true;
+        }
+
+        // Resolved identifiers are shared by every installation of a client, so only
+        // an "https" redirect URI shows that the same client is asking again...
+        $redirectUri = $authRequest->getRedirectUri() ?? Arr::first(Arr::wrap($authRequest->getClient()->getRedirectUri()));
+
+        return str_starts_with(strtolower($redirectUri), 'https://');
     }
 
     /**
