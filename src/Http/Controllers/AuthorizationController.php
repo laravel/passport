@@ -127,8 +127,6 @@ class AuthorizationController
             return true;
         }
 
-        // Resolved identifiers are shared by every installation of a client, so only
-        // an "https" redirect URI shows that the same client is asking again...
         $redirectUri = $authRequest->getRedirectUri() ?? Arr::first(Arr::wrap($authRequest->getClient()->getRedirectUri()));
 
         return str_starts_with(strtolower($redirectUri), 'https://');
