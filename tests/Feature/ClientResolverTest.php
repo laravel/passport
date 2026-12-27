@@ -310,6 +310,32 @@ class ClientResolverTest extends PassportTestCase
         ])->assertOk();
     }
 
+    public function test_resolved_client_prompts_again_when_redirecting_to_a_loopback_address()
+    {
+        $this->resolveUnsavedClient(['redirect_uris' => ['http://127.0.0.1/callback']]);
+
+        [$code, $verifier, $redirect] = $this->authorize(self::CLIENT_URL, 'http://127.0.0.1:50000/callback', UserFactory::new()->create());
+
+        Once::flush();
+        $this->post('/oauth/token', [
+            'grant_type' => 'authorization_code',
+            'client_id' => self::CLIENT_URL,
+            'redirect_uri' => $redirect,
+            'code' => $code,
+            'code_verifier' => $verifier,
+        ])->assertOk();
+
+        Once::flush();
+        $this->get('/oauth/authorize?'.http_build_query([
+            'client_id' => self::CLIENT_URL,
+            'redirect_uri' => 'http://127.0.0.1:60000/callback',
+            'response_type' => 'code',
+            'scope' => 'read',
+            'code_challenge' => Str::random(43),
+            'code_challenge_method' => 'S256',
+        ]))->assertOk()->assertJsonStructure(['authToken']);
+    }
+
     public function test_deleted_unsaved_client_is_not_recreated()
     {
         $this->resolveUnsavedClient(fresh: true);
