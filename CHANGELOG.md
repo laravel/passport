@@ -1,6 +1,23 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/passport/compare/v13.14.0...13.x)
+## [Unreleased](https://github.com/laravel/passport/compare/v13.15.0...13.x)
+
+## [v13.15.0](https://github.com/laravel/passport/compare/v13.14.0...v13.15.0) - 2026-12-27
+
+### What's Changed
+
+* \[13.x\] Fix package name in Boost skill's search-docs example by [@pbucko1](https://github.com/pbucko1) in https://github.com/laravel/passport/pull/1974
+* \[13.x\] Resolve the resource server only when a bearer token is validated by [@calebdw](https://github.com/calebdw) in https://github.com/laravel/passport/pull/1976
+* Bump shivammathur/setup-php from 2.40.0 to 2.41.0 in the github-actions group by [@dependabot](https://github.com/dependabot)\[bot\] in https://github.com/laravel/passport/pull/1977
+* Identify resolved clients only by their resolvable identifier by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1978
+* Ask for approval again when resolved clients redirect to a native app by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/passport/pull/1979
+
+### New Contributors
+
+* [@pbucko1](https://github.com/pbucko1) made their first contribution in https://github.com/laravel/passport/pull/1974
+* [@calebdw](https://github.com/calebdw) made their first contribution in https://github.com/laravel/passport/pull/1976
+
+**Full Changelog**: https://github.com/laravel/passport/compare/v13.14.0...v13.15.0
 
 ## [v13.14.0](https://github.com/laravel/passport/compare/v13.13.0...v13.14.0) - 2026-12-14
 
